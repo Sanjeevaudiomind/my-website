@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#130d08">
+
+<title>Chhath Sur — Premium Chhath Puja Audio</title>
+
+<style>
+/* =========================================================
+   RESET & BASE
+========================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #0d0805;
+}
+
+/* =========================================================
+   BACKGROUND & LIGHTS
+========================================================= */
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+    background: #120b07;
+}
+
+.bg-image {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1.08);
+    transition: opacity 2s ease-in-out, transform 9s ease-in-out;
+}
+
+.bg-image.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(20, 8, 1, .88),
+        rgba(65, 27, 4, .52),
+        rgba(8, 7, 14, .82)
+    );
+}
+
+.background::before {
+    content: "";
+    position: absolute;
+    inset: -100%;
+    z-index: 5;
+    background: linear-gradient(
+        115deg,
+        transparent 35%,
+        rgba(255,255,255,.06) 45%,
+        rgba(255,255,255,.13) 50%,
+        rgba(255,255,255,.04) 55%,
+        transparent 65%
+    );
+    animation: gloss 12s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes gloss {
+    0% { transform: translateX(-35%) translateY(-35%); }
+    100% { transform: translateX(35%) translateY(35%); }
+}
+
+.light {
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .25;
+    pointer-events: none;
+    z-index: -2;
+}
+
+.light.one {
+    background: #ff8a00;
+    top: 10%;
+    left: -80px;
+    animation: float1 12s infinite alternate ease-in-out;
+}
+
+.light.two {
+    background: #ffcc66;
+    right: -100px;
+    bottom: 10%;
+    animation: float2 15s infinite alternate ease-in-out;
+}
+
+@keyframes float1 {
+    to { transform: translate(150px, 100px); }
+}
+
+@keyframes float2 {
+    to { transform: translate(-120px, -80px); }
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 16px 5%;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    background: rgba(10, 7, 5, .55);
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.nav {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #ffbd52, #d86500);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.5), 0 10px 35px rgba(255,125,0,.25);
+    font-size: 24px;
+}
+
+.logo-text strong {
+    display: block;
+    font-size: 19px;
+    letter-spacing: .5px;
+}
+
+.logo-text span {
+    font-size: 11px;
+    color: #ffc978;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: rgba(255,255,255,.78);
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #ffc35c;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+.hero {
+    min-height: 76vh;
+    display: flex;
+    align-items: center;
+    padding: 70px 5%;
+}
+
+.hero-inner {
+    width: min(1400px, 100%);
+    margin: auto;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 100px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    backdrop-filter: blur(12px);
+    color: #ffd486;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.1), 0 15px 40px rgba(0,0,0,.2);
+}
+
+.hero h1 {
+    margin-top: 22px;
+    font-size: clamp(48px, 8vw, 100px);
+    line-height: .95;
+    letter-spacing: -4px;
+    background: linear-gradient(135deg, #fff, #ffd071 45%, #ff8b16);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 20px 70px rgba(255,140,0,.12);
+}
+
+.hero p {
+    margin-top: 25px;
+    max-width: 620px;
+    color: rgba(255,255,255,.72);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.hero-buttons {
+    margin-top: 32px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: none;
+    cursor: pointer;
+    padding: 14px 23px;
+    border-radius: 15px;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    transition: .35s;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg,#ffb52d,#e76500);
+    box-shadow: 0 15px 40px rgba(230,90,0,.28), inset 0 1px 1px rgba(255,255,255,.5);
+}
+
+.btn-secondary {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    backdrop-filter: blur(12px);
+}
+
+.btn:hover {
+    transform: translateY(-4px) scale(1.02);
+}
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+main {
+    padding: 0 5% 150px;
+}
+
+.container {
+    width: min(1400px, 100%);
+    margin: auto;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 15px;
+}
+
+.section-title h2 {
+    font-size: 28px;
+}
+
+.section-title p {
+    color: rgba(255,255,255,.5);
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+.search {
+    width: 240px;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.12);
+    outline: none;
+    color: white;
+    background: rgba(255,255,255,.07);
+    backdrop-filter: blur(12px);
+}
+
+.search::placeholder {
+    color: rgba(255,255,255,.4);
+}
+
+/* =========================================================
+   PLAYER
+========================================================= */
+.player {
+    position: sticky;
+    bottom: 20px;
+    z-index: 50;
+    margin-bottom: 55px;
+    padding: 18px;
+    border-radius: 26px;
+    background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.035));
+    border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    box-shadow: 0 30px 80px rgba(0,0,0,.4), inset 0 1px 1px rgba(255,255,255,.18);
+    overflow: hidden;
+}
+
+.player::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent);
+}
+
+.player-main {
+    display: grid;
+    grid-template-columns: 70px 1fr auto;
+    align-items: center;
+    gap: 17px;
+}
+
+.cover {
+    width: 70px;
+    height: 70px;
+    border-radius: 19px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    background: linear-gradient(145deg, #ffc34e, #d95600);
+    box-shadow: 0 15px 35px rgba(221,93,0,.25), inset 0 1px 1px rgba(255,255,255,.5);
+}
+
+.song-info h3 {
+    font-size: 16px;
+}
+
+.song-info p {
+    margin-top: 4px;
+    color: rgba(255,255,255,.55);
+    font-size: 12px;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.control {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.1);
+    background: rgba(255,255,255,.07);
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.control:hover {
+    transform: translateY(-3px);
+    background: rgba(255,255,255,.14);
+}
+
+.control.play {
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(145deg, #ffc450, #e76400);
+    box-shadow: 0 12px 30px rgba(235,96,0,.3);
+}
+
+.progress-container {
+    margin-top: 17px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.time {
+    font-size: 10px;
+    color: rgba(255,255,255,.5);
+    min-width: 38px;
+}
+
+.progress {
+    flex: 1;
+    height: 5px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.12);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #ffb82e, #ff6b00);
+}
+
+/* =========================================================
+   PLAYLIST & CARDS
+========================================================= */
+.playlist {
+    display: grid;
+    gap: 13px;
+}
+
+.track {
+    position: relative;
+    display: grid;
+    grid-template-columns: 55px 1fr auto;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 17px;
+    border-radius: 19px;
+    background: linear-gradient(135deg, rgba(255,255,255,.085), rgba(255,255,255,.025));
+    border: 1px solid rgba(255,255,255,.09);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.13), inset 0 1px 1px rgba(255,255,255,.08);
+    cursor: pointer;
+    transition: transform .3s, border .3s, background .3s;
+}
+
+.track:hover {
+    transform: perspective(800px) rotateX(2deg) translateY(-3px);
+    border-color: rgba(255,185,70,.35);
+    background: rgba(255,255,255,.1);
+}
+
+.track.active {
+    border-color: rgba(255,180,60,.55);
+    background: linear-gradient(135deg, rgba(255,155,30,.16), rgba(255,255,255,.05));
+    box-shadow: 0 15px 50px rgba(255,110,0,.12);
+}
+
+.track-cover {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: linear-gradient(145deg, rgba(255,188,76,.8), rgba(200,70,0,.8));
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.4);
+}
+
+.track-info h4 {
+    font-size: 14px;
+}
+
+.track-info span {
+    display: block;
+    margin-top: 4px;
+    color: rgba(255,255,255,.45);
+    font-size: 11px;
+}
+
+.track-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.duration {
+    font-size: 11px;
+    color: rgba(255,255,255,.4);
+}
+
+.song-play-btn {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(145deg, rgba(255,190,70,.9), rgba(220,80,0,.9));
+    box-shadow: 0 8px 22px rgba(220,80,0,.25), inset 0 1px 1px rgba(255,255,255,.45);
+    transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+
+.song-play-btn:hover {
+    transform: scale(1.1) translateY(-2px);
+    filter: brightness(1.12);
+    box-shadow: 0 12px 30px rgba(255,120,0,.4), inset 0 1px 1px rgba(255,255,255,.55);
+}
+
+.song-play-btn:active {
+    transform: scale(.94);
+}
+
+.track.active .song-play-btn {
+    box-shadow: 0 0 0 4px rgba(255,170,50,.08), 0 10px 30px rgba(255,100,0,.35);
+}
+
+.favorite {
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,.4);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.favorite.active {
+    color: #ff9d29;
+}
+
+/* =========================================================
+   FOOTER & RESPONSIVE
+========================================================= */
+footer {
+    padding: 50px 5%;
+    text-align: center;
+    color: rgba(255,255,255,.4);
+    font-size: 12px;
+    border-top: 1px solid rgba(255,255,255,.07);
+}
+
+footer strong {
+    color: #ffc05a;
+}
+
+@media (max-width: 700px) {
+    header { padding: 12px 4%; }
+    .nav-links { display: none; }
+    .logo-icon { width: 42px; height: 42px; }
+    .hero { min-height: 70vh; padding: 50px 4%; }
+    .hero h1 { font-size: clamp(46px, 15vw, 75px); letter-spacing: -3px; }
+    .hero p { font-size: 14px; }
+    main { padding: 0 4% 130px; }
+    .section-header { align-items: flex-start; flex-direction: column; }
+    .search { width: 100%; }
+    .player { bottom: 8px; border-radius: 20px; padding: 13px; }
+    .player-main { grid-template-columns: 52px 1fr; }
+    .cover { width: 52px; height: 52px; font-size: 23px; border-radius: 15px; }
+    .controls { grid-column: 1 / -1; justify-content: center; }
+    .track { grid-template-columns: 48px 1fr auto; padding: 12px; }
+    .track-cover { width: 48px; height: 48px; }
+    .duration { display: none; }
+    .song-play-btn { width: 38px; height: 38px; font-size: 13px; }
+}
+
+@media (max-width: 400px) {
+    .hero h1 { font-size: 43px; }
+    .track-info h4 { font-size: 13px; }
+    .control { width: 38px; height: 38px; }
+    .control.play { width: 50px; height: 50px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+    .bg-image { transition: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="bg-image active" style="background-image:url('WhatsApp Image 2026-08-18 at 10.11.27 AM.jpeg')"></div>
+    <div class="bg-image" style="background-image:url('WhatsApp Image 2026-08-18 at 10.11.27 AM (1).jpeg')"></div>
+    <div class="bg-image" style="background-image:url('741abf9f-44fb-4874-9b1e-f14aa87ac360.jpg')"></div>
+</div>
+
+<div class="light one"></div>
+<div class="light two"></div>
+
+<header>
+    <nav class="nav">
+        <div class="logo">
+            <div class="logo-icon">🪔</div>
+            <div class="logo-text">
+                <strong>Chhath Sur</strong>
+                <span>Bhakti • Sangeet</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#songs">Songs</a>
+            <a href="#player">Player</a>
+        </div>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-inner">
+        <div class="hero-content">
+            <span class="badge">🪔 Chhath Puja Special</span>
+            <h1>Chhath<br>Sur</h1>
+            <p>Experience the divine atmosphere of Chhath Puja through soulful devotional music, traditional folk songs, and peaceful bhakti melodies.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="playTrack(0)">▶ Start Listening</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('songs').scrollIntoView()">Explore Songs</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main>
+    <div class="container">
+        <!-- PLAYER -->
+        <div class="player" id="player">
+            <div class="player-main">
+                <div class="cover" id="playerCover">🪔</div>
+                <div class="song-info">
+                    <h3 id="currentTitle">Select a Chhath song</h3>
+                    <p id="currentArtist">Chhath Sur</p>
+                </div>
+                <div class="controls">
+                    <button class="control" onclick="previousTrack()">⏮</button>
+                    <button class="control play" id="playButton" onclick="togglePlay()">▶</button>
+                    <button class="control" onclick="nextTrack()">⏭</button>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <span class="time" id="currentTime">0:00</span>
+                <div class="progress" id="progressBar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="time" id="duration">0:00</span>
+            </div>
+        </div>
+
+        <!-- SONGS LIST -->
+        <section id="songs">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>Chhath Collection</h2>
+                    <p>Traditional devotional MP3 collection</p>
+                </div>
+                <input type="search" class="search" id="search" placeholder="Search songs...">
+            </div>
+            <div class="playlist" id="playlist"></div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    Made with 🪔 for <strong>Chhath Puja</strong> • Premium Devotional Audio Experience
+</footer>
+
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+const songs = [
+    {
+        title: "Uthau Suruj Bhaile Bihaan",
+        artist: "Traditional Chhath Bhajan",
+        file: "https://res.cloudinary.com/ogkz1fsp/video/upload/v1787212224/song1.mp4",
+        duration: "06:12"
+    },
+    {
+        title: "Maarbo Re Sugva Dhanukh Se",
+        artist: "Chhath Puja Special",
+        file: "https://res.cloudinary.com/ogkz1fsp/video/upload/v1787212273/song_2.mp4",
+        duration: "07:05"
+    },
+    {
+        title: "Kaanch Hi Baans Ke Bahangiya",
+        artist: "Traditional Folk",
+        file: "https://res.cloudinary.com/ogkz1fsp/video/upload/v1787212316/song3.mp4",
+        duration: "05:44"
+    },
+    {
+        title: "Pahile Pahile Chhathi Maiya",
+        artist: "Devotional Collection",
+        file: "https://res.cloudinary.com/ogkz1fsp/video/upload/v1787212321/song4.mp4",
+        duration: "05:02"
+    },
+    {
+        title: "Hey Chhathi Maiya",
+        artist: "Bhakti Sangeet",
+        file: "e:\Hey Chhathi Maiya - Bhojpuri Chhath Songs.mp4",
+        duration: "05:25"
+    },
+    {
+        title: "Kelwa Ke Paat Par",
+        artist: "Traditional Chhath Geet",
+        file: "e:\Kelwa Ke Paat Par - Bhojpuri Chhath Songs.mp4",
+        duration: "07:33"
+    }
+];
+
+const audio = document.getElementById("audio");
+const playlist = document.getElementById("playlist");
+const playButton = document.getElementById("playButton");
+const currentTitle = document.getElementById("currentTitle");
+const currentArtist = document.getElementById("currentArtist");
+const currentTime = document.getElementById("currentTime");
+const duration = document.getElementById("duration");
+const progressFill = document.getElementById("progressFill");
+const progressBar = document.getElementById("progressBar");
+const search = document.getElementById("search");
+
+let currentIndex = 0;
+let isFirstLoad = true;
+
+function renderPlaylist(filter = "") {
+    playlist.innerHTML = "";
+
+    songs.forEach((song, index) => {
+        if (!song.title.toLowerCase().includes(filter.toLowerCase()) &&
+            !song.artist.toLowerCase().includes(filter.toLowerCase())) {
+            return;
+        }
+
+        const isCurrent = index === currentIndex && !isFirstLoad;
+        const isPlaying = isCurrent && !audio.paused;
+
+        const track = document.createElement("div");
+        track.className = "track" + (isCurrent ? " active" : "");
+
+        track.innerHTML = `
+            <div class="track-cover">🪔</div>
+            <div class="track-info">
+                <h4>${song.title}</h4>
+                <span>${song.artist}</span>
+            </div>
+            <div class="track-actions">
+                <span class="duration">${song.duration}</span>
+                <button class="song-play-btn" onclick="toggleSongFromList(event, ${index})" aria-label="Play ${song.title}">
+                    ${isPlaying ? "Ⅱ" : "▶"}
+                </button>
+                <button class="favorite" onclick="toggleFavorite(event)">♡</button>
+            </div>
+        `;
+
+        track.addEventListener("click", () => playTrack(index));
+        playlist.appendChild(track);
+    });
+}
+
+function playTrack(index) {
+    currentIndex = index;
+    isFirstLoad = false;
+
+    const song = songs[index];
+    audio.src = song.file;
+    currentTitle.textContent = song.title;
+    currentArtist.textContent = song.artist;
+
+    audio.play().catch(err => console.log("Playback interrupted/requires interaction:", err));
+}
+
+function togglePlay() {
+    if (!audio.src) {
+        playTrack(0);
+        return;
+    }
+
+    if (audio.paused) {
+        audio.play();
+    } else {
+        audio.pause();
+    }
+}
+
+function toggleSongFromList(event, index) {
+    event.stopPropagation();
+
+    if (currentIndex === index && audio.src) {
+        togglePlay();
+    } else {
+        playTrack(index);
+    }
+}
+
+function nextTrack() {
+    currentIndex = (currentIndex + 1) % songs.length;
+    playTrack(currentIndex);
+}
+
+function previousTrack() {
+    currentIndex = (currentIndex - 1 + songs.length) % songs.length;
+    playTrack(currentIndex);
+}
+
+function toggleFavorite(event) {
+    event.stopPropagation();
+    const btn = event.currentTarget;
+    btn.classList.toggle("active");
+    btn.textContent = btn.classList.contains("active") ? "♥" : "♡";
+}
+
+function formatTime(seconds) {
+    if (!seconds || isNaN(seconds)) return "0:00";
+    const minutes = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return minutes + ":" + String(secs).padStart(2, "0");
+}
+
+/* Audio Events */
+audio.addEventListener("play", () => {
+    playButton.textContent = "Ⅱ";
+    renderPlaylist(search.value);
+});
+
+audio.addEventListener("pause", () => {
+    playButton.textContent = "▶";
+    renderPlaylist(search.value);
+});
+
+audio.addEventListener("timeupdate", () => {
+    if (!audio.duration) return;
+    const percentage = (audio.currentTime / audio.duration) * 100;
+    progressFill.style.width = percentage + "%";
+    currentTime.textContent = formatTime(audio.currentTime);
+    duration.textContent = formatTime(audio.duration);
+});
+
+audio.addEventListener("ended", nextTrack);
+
+progressBar.addEventListener("click", event => {
+    if (!audio.duration) return;
+    const rect = progressBar.getBoundingClientRect();
+    const percent = (event.clientX - rect.left) / rect.width;
+    audio.currentTime = percent * audio.duration;
+});
+
+search.addEventListener("input", () => renderPlaylist(search.value));
+
+/* Background Slideshow */
+const backgrounds = document.querySelectorAll(".bg-image");
+let backgroundIndex = 0;
+
+setInterval(() => {
+    backgrounds[backgroundIndex].classList.remove("active");
+    backgroundIndex = (backgroundIndex + 1) % backgrounds.length;
+    backgrounds[backgroundIndex].classList.add("active");
+}, 7000);
+
+/* Keyboard Controls */
+document.addEventListener("keydown", event => {
+    if (event.code === "Space" && event.target.tagName !== "INPUT") {
+        event.preventDefault();
+        togglePlay();
+    }
+    if (event.code === "ArrowRight") nextTrack();
+    if (event.code === "ArrowLeft") previousTrack();
+});
+
+/* Init */
+renderPlaylist();
+</script>
+</body>
+</html>
